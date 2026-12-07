@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BIMS | Administration</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body class="admin-page">
+
+
+    <!-- ========================================
+         HEADER AND NAVIGATION
+    ========================================= -->
+    <header class="top">
+
+        <a class="brand" href="/admin">
+
+            <span class="seal">B</span>
+
+            <span>
+                <b>BIMS</b>
+                <small>Barangay Information Management System</small>
+            </span>
+
+        </a>
+
+        <nav>
+
+            <span class="muted">
+                ADMINISTRATION PORTAL
+            </span>
+
+            <button id="accountBtn" class="btn light">
+                Sign in
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ========================================= -->
+    <main>
+
+        <section class="section admin-section">
+
+            <!-- Dashboard Heading -->
+            <div class="section-head">
+
+                <div>
+
+                    <p class="eyebrow">
+                        BARANGAY PERSONNEL
+                    </p>
+
+                    <h2>Administration dashboard</h2>
+
+                    <p class="muted">
+                        Manage barangay operations, resident records,
+                        requests, and announcements.
+                    </p>
+
+                </div>
+
+                <!-- Administrator Login Status -->
+                <span id="adminState" class="muted">
+                    Administrator sign-in required.
+                </span>
+
+            </div>
+
+
+            <!-- ====================================
+                 ADMINISTRATOR LOGIN PANEL
+            ===================================== -->
+            <div id="adminContent" class="panel">
+
+                <div class="admin-login">
+
+                    <h3>Administrator sign in</h3>
+
+                    <p class="muted">
+                        This portal is exclusively for authorized
+                        barangay personnel.
+                    </p>
+
+
+                    <!-- Login Form -->
+                    <form id="adminLoginForm">
+
+                        <label>
+                            Email address
+
+                            <input
+                                type="email"
+                                name="email"
+                                required
+                                autocomplete="username"
+                            >
+                        </label>
+
+
+                        <label>
+                            Password
+
+                            <input
+                                type="password"
+                                name="password"
+                                required
+                                autocomplete="current-password"
+                            >
+                        </label>
+
+
+                        <!-- Login Button -->
+                        <button class="btn" type="submit">
+                            Sign in to administration
+                        </button>
+
+
+                        <!-- Login Error / Success Message -->
+                        <p
+                            id="adminLoginMsg"
+                            class="form-msg"
+                            role="alert"
+                        ></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+    <footer>
+
+        <b>BIMS Administration</b>
+
+        <span>
+            Authorized barangay personnel only
+        </span>
+
+    </footer>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script src="/admin-app.js"></script>
+
+</body>
+</html>

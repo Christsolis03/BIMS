@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BIMS | Barangay Information Management System</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         HEADER AND NAVIGATION
+    ========================================= -->
+    <header class="top">
+
+        <a class="brand" href="#home">
+            <span class="seal">B</span>
+
+            <span>
+                <b>BIMS</b>
+                <small>Barangay Information Management System</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#announcements">Announcements</a>
+            <a href="#services">Services</a>
+            <a href="#track">Track Request</a>
+
+            <button id="accountBtn" class="btn light">
+                Sign in
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ========================================= -->
+    <main>
+
+        <!-- HOME / HERO SECTION -->
+        <section id="home" class="hero">
+
+            <div>
+                <p class="eyebrow">YOUR BARANGAY, CONNECTED</p>
+
+                <h1>
+                    Barangay services,<br>
+                    <em>made more accessible.</em>
+                </h1>
+
+                <p>
+                    Report community concerns, request barangay services,
+                    schedule appointments, and stay informed through
+                    one convenient portal.
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="#report">
+                        Report a Concern
+                    </a>
+
+                    <a class="btn outline" href="#document">
+                        Request a Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- Welcome Card -->
+            <div class="hero-card">
+
+                <div class="hero-icon">⌂</div>
+
+                <h3>Welcome to your Barangay Portal</h3>
+
+                <p>
+                    Connect with your barangay office and monitor
+                    your transactions online.
+                </p>
+
+                <div class="mini-stats">
+
+                    <span>
+                        <b>24/7</b>
+                        <small>Online access</small>
+                    </span>
+
+                    <span>
+                        <b>One</b>
+                        <small>Connected portal</small>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             ANNOUNCEMENTS SECTION
+        ========================================= -->
+        <section id="announcements" class="section">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">STAY INFORMED</p>
+                    <h2>Latest announcements</h2>
+                </div>
+
+                <span class="muted">
+                    Updates from your barangay
+                </span>
+
+            </div>
+
+            <!-- Announcements loaded through JavaScript -->
+            <div id="announcementList" class="cards">
+                <p class="muted">Loading announcements…</p>
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             BARANGAY SERVICES SECTION
+        ========================================= -->
+        <section id="services" class="section tinted">
+
+            <p class="eyebrow">ONLINE BARANGAY SERVICES</p>
+
+            <h2>How can we help you?</h2>
+
+            <div class="service-grid">
+
+                <!-- Document Requests -->
+                <a class="service" href="#document">
+                    <span>▤</span>
+
+                    <h3>Document Requests</h3>
+
+                    <p>
+                        Request clearances and certificates online.
+                    </p>
+                </a>
+
+                <!-- Community Concerns -->
+                <a class="service" href="#report">
+                    <span>⚑</span>
+
+                    <h3>Report a Concern</h3>
+
+                    <p>
+                        Submit community issues with their location.
+                    </p>
+                </a>
+
+                <!-- Appointments -->
+                <a class="service" href="#appointment">
+                    <span>◷</span>
+
+                    <h3>Appointments</h3>
+
+                    <p>
+                        Request a schedule with barangay personnel.
+                    </p>
+                </a>
+
+                <!-- Request Tracking -->
+                <a class="service" href="#track">
+                    <span>⌕</span>
+
+                    <h3>Track a Request</h3>
+
+                    <p>
+                        Check the latest status of your document request.
+                    </p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             REQUEST TRACKING SECTION
+        ========================================= -->
+        <section id="track" class="section narrow">
+
+            <p class="eyebrow">REQUEST MONITORING</p>
+
+            <h2>Track your document request</h2>
+
+            <p class="muted">
+                Enter the reference number provided after
+                submitting your request.
+            </p>
+
+            <form id="trackForm" class="inline-form">
+
+                <input
+                    type="text"
+                    name="reference"
+                    placeholder="e.g. BIMS-20261126-ABC123"
+                    required
+                >
+
+                <button class="btn">
+                    Track Request
+                </button>
+
+            </form>
+
+            <!-- Tracking results -->
+            <div id="trackResult"></div>
+
+        </section>
+
+
+        <!-- ========================================
+             RESIDENT TRANSACTIONS SECTION
+        ========================================= -->
+        <section id="residentArea" class="section tinted">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">RESIDENT PORTAL</p>
+                    <h2>Resident transactions</h2>
+                </div>
+
+                <span id="residentState" class="muted">
+                    Sign in to submit and monitor transactions.
+                </span>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <!-- ====================================
+                     DOCUMENT REQUEST FORM
+                ===================================== -->
+                <form id="documentForm" class="panel">
+
+                    <h3>Request a barangay document</h3>
+
+                    <label>
+                        Address
+
+                        <input
+                            type="text"
+                            name="address"
+                            placeholder="House no., street, purok"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Contact number
+
+                        <input
+                            type="tel"
+                            name="contact"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Email address
+
+                        <input
+                            type="email"
+                            name="email"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Document type
+
+                        <select name="documentType" required>
+                            <option value="">Select document</option>
+                            <option>Barangay Clearance</option>
+                            <option>Certificate of Residency</option>
+                            <option>Certificate of Indigency</option>
+                            <option>Barangay ID</option>
+                            <option>Other Barangay Certification</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Purpose
+
+                        <textarea
+                            name="purpose"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <button class="btn">
+                        Submit Document Request
+                    </button>
+
+                    <p id="documentMsg" class="form-msg"></p>
+
+                </form>
+
+
+                <!-- ====================================
+                     COMMUNITY CONCERN REPORT FORM
+                ===================================== -->
+                <form id="reportForm" class="panel">
+
+                    <h3>Report a community concern</h3>
+
+                    <label>
+                        Concern category
+
+                        <select name="category" required>
+                            <option value="">Select category</option>
+                            <option>Road Damage</option>
+                            <option>Garbage Problem</option>
+                            <option>Flooding</option>
+                            <option>Fire / Emergency Concern</option>
+                            <option>Noise Complaint</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Description
+
+                        <textarea
+                            name="description"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <label>
+                        Location / landmark
+
+                        <input
+                            type="text"
+                            name="location"
+                            placeholder="Where did this happen?"
+                            required
+                        >
+                    </label>
+
+                    <div class="two">
+
+                        <label>
+                            Latitude (optional)
+
+                            <input
+                                type="text"
+                                name="latitude"
+                                placeholder="e.g. 16.4"
+                            >
+                        </label>
+
+                        <label>
+                            Longitude (optional)
+
+                            <input
+                                type="text"
+                                name="longitude"
+                                placeholder="e.g. 120.5"
+                            >
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Photo or video (optional)
+
+                        <input
+                            type="file"
+                            name="media"
+                            accept="image/*,video/*"
+                        >
+                    </label>
+
+                    <button class="btn">
+                        Submit Concern
+                    </button>
+
+                    <p id="reportMsg" class="form-msg"></p>
+
+                </form>
+
+
+                <!-- ====================================
+                     BARANGAY SERVICE REQUEST FORM
+                ===================================== -->
+                <form id="serviceForm" class="panel">
+
+                    <h3>Request a barangay service</h3>
+
+                    <label>
+                        Service
+
+                        <select name="serviceType" required>
+                            <option value="">Select service</option>
+                            <option>Barangay Clearance</option>
+                            <option>Certificate / Certification</option>
+                            <option>Community Assistance</option>
+                            <option>Meeting with Barangay Official</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Details
+
+                        <textarea
+                            name="details"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <button class="btn">
+                        Submit Service Request
+                    </button>
+
+                    <p id="serviceMsg" class="form-msg"></p>
+
+                </form>
+
+
+                <!-- ====================================
+                     APPOINTMENT REQUEST FORM
+                ===================================== -->
+                <form id="appointmentForm" class="panel">
+
+                    <h3>Schedule an appointment</h3>
+
+                    <label>
+                        Appointment type
+
+                        <input
+                            type="text"
+                            name="appointmentType"
+                            placeholder="e.g. Meeting with Barangay Captain"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Preferred date
+
+                        <input
+                            type="date"
+                            name="appointmentDate"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Preferred time
+
+                        <select name="timeSlot" required>
+                            <option value="">Select time</option>
+                            <option>8:00 AM - 9:00 AM</option>
+                            <option>9:00 AM - 10:00 AM</option>
+                            <option>10:00 AM - 11:00 AM</option>
+                            <option>1:00 PM - 2:00 PM</option>
+                            <option>2:00 PM - 3:00 PM</option>
+                            <option>3:00 PM - 4:00 PM</option>
+                        </select>
+                    </label>
+
+                    <button class="btn">
+                        Request Appointment
+                    </button>
+
+                    <p id="appointmentMsg" class="form-msg"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+    <footer>
+
+        <b>BIMS</b>
+
+        <span>
+            Barangay Information Management System
+        
+        </span>
+
+    </footer>
+
+
+    <!-- ========================================
+         AUTHENTICATION DIALOG
+         SIGN IN / RESIDENT REGISTRATION
+    ========================================= -->
+    <dialog id="authDialog">
+
+        <form id="authForm" method="dialog" class="auth">
+
+            <button
+                type="button"
+                class="close"
+                id="closeAuth"
+            >
+                ×
+            </button>
+
+            <p class="eyebrow">ACCOUNT ACCESS</p>
+
+            <h2 id="authTitle">Sign in</h2>
+
+
+            <!-- Registration Fields -->
+            <div id="registerFields" hidden>
+
+                <label>
+                    Full name
+
+                    <input type="text" name="fullName">
+                </label>
+
+                <label>
+                    Address
+
+                    <input type="text" name="address">
+                </label>
+
+                <label>
+                    Contact number
+
+                    <input type="tel" name="contact">
+                </label>
+
+            </div>
+
+
+            <!-- Login Fields -->
+            <label>
+                Email
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                >
+            </label>
+
+
+            <!-- Authentication Actions -->
+            <button class="btn" id="authSubmit">
+                Sign in
+            </button>
+
+            <button
+                type="button"
+                class="text-btn"
+                id="toggleAuth"
+            >
+                Create a resident account
+            </button>
+
+            <p id="authMsg" class="form-msg"></p>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script src="/app.js"></script>
+
+</body>
+</html>
